@@ -87,6 +87,35 @@ async def register_webhook_with_retry(bot_instance, webhook_url):
             delay = min(delay * 2, 300)
 
 
+def _kyiv_now():
+    """Поточний час за Києвом (запасний варіант — UTC+2, якщо немає tzdata)."""
+    from datetime import datetime, timezone, timedelta
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Europe/Kyiv"))
+    except Exception:
+        return datetime.now(timezone(timedelta(hours=2)))
+
+
+def new_year_season() -> bool:
+    """Новорічний режим: з 1 грудня до 14 січня (вмикається й вимикається сам)."""
+    now = _kyiv_now()
+    return now.month == 12 or (now.month == 1 and now.day <= 14)
+
+
+def new_year_countdown_text() -> str:
+    """Скільки залишилось до Нового року, або привітання після нього."""
+    now = _kyiv_now()
+    if now.month == 1:
+        return "🎄 З Новим роком! Нехай усі плани здійсняться!"
+    target = now.replace(year=now.year + 1, month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    left = target - now
+    days = left.days
+    hours = left.seconds // 3600
+    minutes = (left.seconds % 3600) // 60
+    return f"⏳ До Нового року: {days} дн. {hours} год. {minutes} хв."
+
+
 def is_admin(user_id):
     try:
         return int(user_id) in ADMIN_IDS
@@ -151,13 +180,21 @@ async def lifespan(app: FastAPI):
                     ]
                 )
 
-                await message.answer(
+                greeting = (
                     "👋 Ласкаво просимо до SOYER EXCHANGE!\n\n"
                     "💱 Обмін USDT та UAH\n"
                     "🧮 Калькулятор курсу в застосунку\n"
-                    "🤝 Для обміну напишіть менеджеру: @soyermanager",
-                    reply_markup=keyboard
+                    "🤝 Для обміну напишіть менеджеру: @soyermanager"
                 )
+                if new_year_season():
+                    greeting = (
+                        "🎄✨ SOYER EXCHANGE вітає з Новим роком! ✨🎄\n\n"
+                        + greeting.split("\n\n", 1)[1]
+                        + "\n\n"
+                        + new_year_countdown_text()
+                    )
+
+                await message.answer(greeting, reply_markup=keyboard)
 
             @dp.message(Command("help"))
             async def help_command(message: Message):
@@ -165,10 +202,24 @@ async def lifespan(app: FastAPI):
                     "SOYER EXCHANGE\n\n"
                     "/start — головне меню\n"
                     "/help — контакти та допомога\n"
+                    "/newyear — відлік до Нового року 🎄\n"
                     "/admin — панель адміністратора\n\n"
                     "SOYER PR: https://t.me/soyer_pr\n"
                     "Для обміну напишіть менеджеру: @soyermanager"
                 )
+
+            @dp.message(Command("newyear"))
+            async def newyear_command(message: Message):
+                if new_year_season():
+                    await message.answer(
+                        "🎅 Новорічний настрій від SOYER EXCHANGE!\n\n"
+                        + new_year_countdown_text()
+                        + "\n\n🎁 Актуальні акції дивіться в застосунку, розділ «Акції»."
+                    )
+                else:
+                    await message.answer(
+                        "🎄 Новорічний режим вмикається з 1 грудня. До зустрічі взимку!"
+                    )
 
             @dp.message(Command("admin"))
             async def admin_command(message: Message):

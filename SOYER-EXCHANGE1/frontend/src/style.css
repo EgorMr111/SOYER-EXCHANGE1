@@ -786,3 +786,90 @@ nav button.active {
     transition: none;
   }
 }
+
+
+/* ---------- Новорічний режим ---------- */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(190, 210, 255, 0.6);
+  opacity: 0.8;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    transform: translate3d(var(--drift, 10px), 105vh, 0);
+  }
+}
+
+.ny-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(170, 186, 255, 0.28);
+  border-radius: 16px;
+  background:
+    linear-gradient(120deg, rgba(82, 214, 166, 0.12), rgba(170, 186, 255, 0.12));
+}
+
+.ny-banner > div {
+  min-width: 0;
+}
+
+.ny-banner b {
+  display: block;
+  font: 800 14px/1.3 var(--font-head);
+}
+
+.ny-banner small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.ny-emoji {
+  flex: none;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.ny-timer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ny-timer i {
+  color: var(--accent-strong);
+  font: 800 16px var(--font-head);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
