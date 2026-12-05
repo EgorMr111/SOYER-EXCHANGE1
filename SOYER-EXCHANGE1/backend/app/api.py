@@ -167,6 +167,12 @@ async def lifespan(app: FastAPI):
                         ],
                         [
                             InlineKeyboardButton(
+                                text="🌐 SOYER EXCHANGE — сервер",
+                                url="https://soyer-exchange-api.onrender.com"
+                            )
+                        ],
+                        [
+                            InlineKeyboardButton(
                                 text="💬 Написати менеджеру",
                                 url="https://t.me/soyermanager"
                             )
