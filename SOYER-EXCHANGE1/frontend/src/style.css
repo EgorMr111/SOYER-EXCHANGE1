@@ -788,37 +788,6 @@ nav button.active {
 }
 
 
-/* ---------- Новорічний режим ---------- */
-
-.snow {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.snow span {
-  position: absolute;
-  top: -12px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 6px rgba(190, 210, 255, 0.6);
-  opacity: 0.8;
-  animation-name: snowfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-@keyframes snowfall {
-  from {
-    transform: translate3d(0, -12px, 0);
-  }
-  to {
-    transform: translate3d(var(--drift, 10px), 105vh, 0);
-  }
-}
-
 .ny-banner {
   display: flex;
   align-items: center;
@@ -867,13 +836,6 @@ nav button.active {
   font: 800 16px var(--font-head);
   font-variant-numeric: tabular-nums;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .snow {
-    display: none;
-  }
-}
-
 
 /* ---------- Офіційний Telegram-канал ---------- */
 .channel-link {
