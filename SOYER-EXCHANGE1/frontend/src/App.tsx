@@ -158,34 +158,6 @@ function isNewYearSeason(now = new Date()): boolean {
   return now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 14);
 }
 
-function Snow() {
-  const flakes = Array.from({ length: 22 }, (_, i) => ({
-    left: (i * 37) % 100,
-    size: 6 + ((i * 7) % 8),
-    delay: -((i * 13) % 14),
-    duration: 9 + ((i * 5) % 9),
-    drift: ((i % 2 === 0 ? 1 : -1) * (8 + ((i * 3) % 14))),
-  }));
-
-  return (
-    <div className="snow" aria-hidden="true">
-      {flakes.map((f, i) => (
-        <span
-          key={i}
-          style={{
-            left: `${f.left}%`,
-            width: f.size,
-            height: f.size,
-            animationDelay: `${f.delay}s`,
-            animationDuration: `${f.duration}s`,
-            ["--drift" as string]: `${f.drift}px`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function NewYearBanner() {
   const [now, setNow] = useState(() => new Date());
 
@@ -517,7 +489,6 @@ export default function App() {
 
   return (
     <div className="app">
-      {newYear && <Snow />}
       <header>
         <div className="logo" aria-hidden="true">
           <ArrowDownUp />
