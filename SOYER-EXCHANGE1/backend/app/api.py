@@ -173,7 +173,13 @@ async def lifespan(app: FastAPI):
                         ],
                         [
                             InlineKeyboardButton(
-                                text="📢 SOYER PR",
+                                text="📢 SOYER EXCHANGE — канал",
+                                url="https://t.me/soyerexchangeua"
+                            )
+                        ],
+                        [
+                            InlineKeyboardButton(
+                                text="📣 SOYER PR",
                                 url="https://t.me/soyer_pr"
                             )
                         ]
@@ -204,6 +210,7 @@ async def lifespan(app: FastAPI):
                     "/help — контакти та допомога\n"
                     "/newyear — відлік до Нового року 🎄\n"
                     "/admin — панель адміністратора\n\n"
+                    "Канал SOYER EXCHANGE: https://t.me/soyerexchangeua\n"
                     "SOYER PR: https://t.me/soyer_pr\n"
                     "Для обміну напишіть менеджеру: @soyermanager"
                 )
