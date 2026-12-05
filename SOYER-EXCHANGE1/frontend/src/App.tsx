@@ -703,6 +703,16 @@ export default function App() {
               <small>@soyermanager</small>
             </div>
           </div>
+
+          <a
+            className="outline channel-link"
+            href="https://t.me/soyerexchangeua"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📢 Наш Telegram-канал SOYER EXCHANGE
+            <ArrowRight size={16} />
+          </a>
         </main>
       )}
 
