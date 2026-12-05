@@ -43,6 +43,8 @@ const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 const tg = window.Telegram?.WebApp;
 
 const MANAGER_URL = "https://t.me/soyermanager";
+const GROUP_URL = "https://t.me/soyerexchangeua";
+const SITE_URL = window.location.origin;
 /** Мінімальна сума обміну, виражена в USDT (для обох напрямків). */
 const MIN_USDT = 5;
 /** Збігається з лімітом на бекенді (OrderIn.amount le=10000000). */
@@ -741,6 +743,26 @@ export default function App() {
               Зв’язатися з менеджером
             </button>
           </section>
+
+          <a
+            className="outline channel-link"
+            href={SITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            🌐 Відкрити сайт SOYER EXCHANGE
+            <ArrowRight size={16} />
+          </a>
+
+          <a
+            className="outline channel-link"
+            href={GROUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            👥 Наша Telegram-група SOYER EXCHANGE
+            <ArrowRight size={16} />
+          </a>
 
           {isAdmin && (
             <button
