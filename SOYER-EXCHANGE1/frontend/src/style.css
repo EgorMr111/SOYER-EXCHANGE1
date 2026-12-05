@@ -873,3 +873,15 @@ nav button.active {
     display: none;
   }
 }
+
+
+/* ---------- Офіційний Telegram-канал ---------- */
+.channel-link {
+  text-decoration: none;
+  text-align: center;
+  margin: 16px 0 24px;
+  min-height: 46px;
+}
+.channel-link:active {
+  opacity: 0.82;
+}
