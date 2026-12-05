@@ -151,10 +151,91 @@ async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
 const errMsg = (e: unknown, fallback: string) =>
   e instanceof Error && e.message ? e.message : fallback;
 
+/* ---------- Новорічний режим ---------- */
+
+/** Діє з 1 грудня до 14 січня й вимикається сам. */
+function isNewYearSeason(now = new Date()): boolean {
+  return now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 14);
+}
+
+function Snow() {
+  const flakes = Array.from({ length: 22 }, (_, i) => ({
+    left: (i * 37) % 100,
+    size: 6 + ((i * 7) % 8),
+    delay: -((i * 13) % 14),
+    duration: 9 + ((i * 5) % 9),
+    drift: ((i % 2 === 0 ? 1 : -1) * (8 + ((i * 3) % 14))),
+  }));
+
+  return (
+    <div className="snow" aria-hidden="true">
+      {flakes.map((f, i) => (
+        <span
+          key={i}
+          style={{
+            left: `${f.left}%`,
+            width: f.size,
+            height: f.size,
+            animationDelay: `${f.delay}s`,
+            animationDuration: `${f.duration}s`,
+            ["--drift" as string]: `${f.drift}px`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function NewYearBanner() {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  // Після 1 січня — просто привітання.
+  if (now.getMonth() === 0) {
+    return (
+      <div className="ny-banner" role="status">
+        <span className="ny-emoji" aria-hidden="true">🎄</span>
+        <div>
+          <b>З Новим роком!</b>
+          <small>Миру, добра і вдалих обмінів у новому році</small>
+        </div>
+      </div>
+    );
+  }
+
+  const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+  const left = Math.max(0, target.getTime() - now.getTime());
+  const days = Math.floor(left / 86_400_000);
+  const hours = Math.floor((left % 86_400_000) / 3_600_000);
+  const minutes = Math.floor((left % 3_600_000) / 60_000);
+  const seconds = Math.floor((left % 60_000) / 1000);
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  return (
+    <div className="ny-banner" role="status">
+      <span className="ny-emoji" aria-hidden="true">🎄</span>
+      <div>
+        <b>До Нового року</b>
+        <div className="ny-timer" aria-label="Час до Нового року">
+          <span><i>{days}</i> дн</span>
+          <span><i>{pad(hours)}</i> год</span>
+          <span><i>{pad(minutes)}</i> хв</span>
+          <span><i>{pad(seconds)}</i> с</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- Застосунок ---------- */
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("home");
+  const newYear = isNewYearSeason();
   const [user, setUser] = useState<User | null>(null);
   // null — курс ще не отримано з сервера (не показуємо вигаданих значень)
   const [rates, setRates] = useState<Rates | null>(null);
@@ -436,6 +517,7 @@ export default function App() {
 
   return (
     <div className="app">
+      {newYear && <Snow />}
       <header>
         <div className="logo" aria-hidden="true">
           <ArrowDownUp />
@@ -466,6 +548,7 @@ export default function App() {
       {tab === "home" && (
         <main>
           <section className="hero">
+            {newYear && <NewYearBanner />}
             <small>ПРОСТО • ЗРОЗУМІЛО • ЗРУЧНО</small>
 
             <h1>
